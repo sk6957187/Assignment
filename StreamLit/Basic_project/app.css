@@ -1,0 +1,34 @@
+/* Main page background */
+.stApp {
+    background-color: #f0f2f6;
+}
+
+/* Title styling */
+h1 {
+    color: #1e3a8a;
+    text-align: center;
+    font-size: 40px;
+}
+
+/* Submit button - Blue */
+.st-key-submit_button .stButton > button,
+.st-key-submit_button .stButton > button:hover,
+.st-key-submit_button .stButton > button:active,
+.st-key-submit_button .stButton > button:focus {
+    background-color: #2563eb !important;
+    color: white !important;
+}
+
+/* King button - Green */
+.st-key-king_button .stButton > button,
+.st-key-king_button .stButton > button:hover,
+.st-key-king_button .stButton > button:active,
+.st-key-king_button .stButton > button:focus {
+    background-color: #16a34a !important;
+    color: white !important;
+}
+
+/* Input styling */
+.stTextInput input {
+    border-radius: 8px;
+}
