@@ -3,5 +3,4 @@ Create new project --> create new folder and inside folder create new file app.p
 Run project --> streamlit run app.py
 
 Required software is:
-python
-pip
+python, pip
