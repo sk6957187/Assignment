@@ -22,6 +22,9 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,6 +34,9 @@ public class FoodServicesImpl implements FoodService {
 
     private final S3Client s3Client;
     private final FoodRepository foodRepository;
+
+    @Value("${file.upload-dir}")
+    private String uploadDirctery;
 
     @Value("${aws.s3.bucketName}")
     private String bucketName;
@@ -43,6 +49,8 @@ public class FoodServicesImpl implements FoodService {
 
     @Override
     public String uploadFile(MultipartFile file) {
+        // Added in AWS
+
 //        String key = UUID.randomUUID() + "_" + file.getOriginalFilename();
 //
 //        try {
@@ -67,34 +75,74 @@ public class FoodServicesImpl implements FoodService {
 //            throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
 //                    "An error occurred while uploading the file", e);
 //        }
+
+//        Added in Google drive -----------------------
+//        try {
+//            File fileMetadata = new File();
+//            fileMetadata.setName(file.getOriginalFilename());
+//            fileMetadata.setParents(List.of(folderId));
+//
+//            InputStreamContent mediaContent =
+//                    new InputStreamContent(file.getContentType(), file.getInputStream());
+//
+//            File uploadedFile = drive.files().create(fileMetadata, mediaContent)
+//                    .setFields("id")
+//                    .execute();
+//
+//            Permission permission = new Permission()
+//                    .setType("anyone")
+//                    .setRole("reader");
+//
+//            drive.permissions().create(uploadedFile.getId(), permission).execute();
+//
+//            return "https://drive.google.com/thumbnail?id=" + uploadedFile.getId();
+//
+//
+//        } catch (Exception e) {
+//            throw new ResponseStatusException(
+//                    HttpStatus.INTERNAL_SERVER_ERROR,
+//                    "Google Drive file upload failed",
+//                    e
+//            );
+//        }
+
+//        Added in local device-----------------
+
+
+        if (file.isEmpty()) {
+            return "File is empty";
+        }
+
         try {
-            File fileMetadata = new File();
-            fileMetadata.setName(file.getOriginalFilename());
-            fileMetadata.setParents(List.of(folderId));
 
-            InputStreamContent mediaContent =
-                    new InputStreamContent(file.getContentType(), file.getInputStream());
+            String uploadDir = uploadDirctery;
+            Files.createDirectories(Paths.get(uploadDir));
 
-            File uploadedFile = drive.files().create(fileMetadata, mediaContent)
-                    .setFields("id")
-                    .execute();
+            String originalFileName = file.getOriginalFilename();
 
-            Permission permission = new Permission()
-                    .setType("anyone")
-                    .setRole("reader");
+            // Remove spaces
+            originalFileName = originalFileName.replace(" ", "_");
 
-            drive.permissions().create(uploadedFile.getId(), permission).execute();
+            Path filePath = Paths.get(uploadDir, originalFileName);
 
-            return "https://drive.google.com/thumbnail?id=" + uploadedFile.getId();
+            String finalFileName = originalFileName;
 
+            if (Files.exists(filePath)) {
+
+                finalFileName = UUID.randomUUID() + "_" + originalFileName;
+                filePath = Paths.get(uploadDir, finalFileName);
+            }
+
+            Files.write(filePath, file.getBytes());
+
+            return "http://localhost:8080/images/" + finalFileName;
 
         } catch (Exception e) {
-            throw new ResponseStatusException(
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "Google Drive file upload failed",
-                    e
-            );
+            e.printStackTrace();
+            return "File upload failed";
         }
+
+
     }
 
     @Override

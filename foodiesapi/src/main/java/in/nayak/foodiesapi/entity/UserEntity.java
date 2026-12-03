@@ -18,4 +18,11 @@ public class UserEntity {
     private String name;
     private String email;
     private String password;
+
+    @Builder.Default
+    private String role = "Custemer";
+
+    @Column(nullable = false)
+    @Builder.Default
+    private Boolean emailVerified = false;
 }

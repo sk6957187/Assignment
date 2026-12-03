@@ -2,9 +2,9 @@ import React, { Component } from 'react';
 import Pagination from './Pagination';
 import ReactGA from 'react-ga4';
 import { initGA } from './GoogleAnalytics';
+const API_BASE_URL = `${window.location.protocol}//${window.location.hostname}:${window.location.port}`;
 
 class View extends Component {
-
 
   constructor(props) {
     super(props);
@@ -27,7 +27,7 @@ class View extends Component {
 
   fetchData = async () => {
     try {
-      const response = await fetch("http://localhost:8080/daily-report/view");
+      const response = await fetch("${API_BASE_URL}/daily-report/view");
       if (!response.ok) throw new Error(`Network response was not ok: ${response.statusText}`);
       const data = await response.json();
       this.setState({ data, record: data, isLoading: false });
@@ -103,7 +103,7 @@ class View extends Component {
     if (!isConfirmed) return;
     const { data } = this.state;
     try {
-      const response = await fetch(`http://localhost:8080/daily-report/delete`, {
+      const response = await fetch(`${API_BASE_URL}/daily-report/view/delete`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(sno),
@@ -125,7 +125,7 @@ class View extends Component {
     const { data, editedRow } = this.state;
     const editingRowIndex = this.editingRowIndex;
     try {
-      const response = await fetch("http://localhost:8080/daily-report/update", {
+      const response = await fetch("${API_BASE_URL}/daily-report/view/update", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(editedRow),

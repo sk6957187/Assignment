@@ -8,6 +8,7 @@ const getAuthHeaders = (token) => ({
 
 // Add item to cart
 export const addToCart = async (foodId, token) => {
+
   try {
     const response = await axios.post(API_URL, { foodId }, getAuthHeaders(token));
     return response.data;
@@ -15,6 +16,7 @@ export const addToCart = async (foodId, token) => {
     console.error("❌ Error adding item to cart:", error.response?.data || error.message);
     throw error;
   }
+
 };
 
 // Remove one quantity of item from cart

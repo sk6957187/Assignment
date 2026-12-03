@@ -17,11 +17,11 @@ public class EncryptionUtil {
 
         String secretKey = readExternalFile.getEncryptedKey();
 
-        if (secretKey == null || secretKey.length() != 32) {
-            throw new IllegalArgumentException(
-                    "AES-256 key must be exactly 32 characters long."
-            );
-        }
+//        if (secretKey == null || secretKey.length() != 32) {
+//            throw new IllegalArgumentException(
+//                    "AES-256 key must be exactly 32 characters long."
+//            );
+//        }
 
         this.key = new SecretKeySpec(
                 secretKey.getBytes(StandardCharsets.UTF_8),

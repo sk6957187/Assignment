@@ -19,4 +19,10 @@ public class UserController {
     public UserResponse register(@RequestBody UserRequest request){
         return userService.registerUser(request);
     }
+
+    @PostMapping("/register/admin")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UserResponse adminRegister(@RequestBody UserRequest request){
+        return userService.adminRegister(request);
+    }
 }

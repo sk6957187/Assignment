@@ -70,7 +70,7 @@ class AddForm extends Component {
       });
       console.log(formData);
       
-      const response = await fetch("http://localhost:8080/daily-report/add", {
+      const response = await fetch("`${API_BASE_URL}/daily-report/add`, {
         method: "POST",
         body: formData,
       });

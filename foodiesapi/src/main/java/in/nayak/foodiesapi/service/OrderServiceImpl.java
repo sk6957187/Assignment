@@ -51,6 +51,7 @@ public class OrderServiceImpl implements OrderService {
             Order razorpayOrder = razorpayClient.orders.create(orderRequest);
 
             newOrder.setRazorpayOrderId(razorpayOrder.get("id"));
+
             newOrder = orderRepository.save(newOrder);
 
             return convertToResponse(newOrder);

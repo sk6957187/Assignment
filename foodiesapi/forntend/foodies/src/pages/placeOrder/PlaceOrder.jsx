@@ -76,7 +76,7 @@ const PlaceOrder = () => {
       key: RAZORPAY_KEY,
       amount: order.amount * 100,
       currency: "INR",
-      name: "Food Land",
+      app_name: "Food Land",
       description: "Food order payment",
       order_id: order.razorpayOrderId,
       handler: async function (razorpayResponse) {

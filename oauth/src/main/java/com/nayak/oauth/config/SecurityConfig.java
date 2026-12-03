@@ -1,5 +1,6 @@
 package com.nayak.oauth.config;
 
+import com.nayak.oauth.entity.GithubOauth;
 import com.nayak.oauth.entity.GoogleOauth;
 import com.nayak.oauth.service.CustomOAuth2UserService;
 import org.springframework.context.annotation.Bean;
@@ -25,27 +26,44 @@ public class SecurityConfig {
         this.readExternalConfig = readExternalConfig;
     }
 
-    @Bean
-    public ClientRegistrationRepository clientRegistrationRepository() throws IOException {
+//    clientRegistrationRepository method required for manually registered in Google
+//    when credential write inside application.properties file that time not required
+@Bean
+public ClientRegistrationRepository clientRegistrationRepository() throws IOException {
 
-        GoogleOauth oauth = readExternalConfig.readGoogleOauth();
+    GoogleOauth googleOauth = readExternalConfig.readGoogleOauth();
+    GithubOauth githubOauth = readExternalConfig.readGithubOauth();
 
-        ClientRegistration google =
-                ClientRegistration.withRegistrationId("google")
-                        .clientId(oauth.getClientId())
-                        .clientSecret(oauth.getClientSecret())
-                        .scope(oauth.getScope())
-                        .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
-                        .redirectUri("{baseUrl}/login/oauth2/code/{registrationId}")
-                        .authorizationUri("https://accounts.google.com/o/oauth2/v2/auth")
-                        .tokenUri("https://oauth2.googleapis.com/token")
-                        .userInfoUri("https://openidconnect.googleapis.com/v1/userinfo")
-                        .userNameAttributeName(IdTokenClaimNames.SUB)
-                        .clientName("Google")
-                        .build();
+    ClientRegistration google =
+            ClientRegistration.withRegistrationId("google")
+                    .clientId(googleOauth.getClientId())
+                    .clientSecret(googleOauth.getClientSecret())
+                    .scope(googleOauth.getScope())
+                    .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
+                    .redirectUri("{baseUrl}/login/oauth2/code/{registrationId}")
+                    .authorizationUri("https://accounts.google.com/o/oauth2/v2/auth")
+                    .tokenUri("https://oauth2.googleapis.com/token")
+                    .userInfoUri("https://openidconnect.googleapis.com/v1/userinfo")
+                    .userNameAttributeName(IdTokenClaimNames.SUB)
+                    .clientName("Google")
+                    .build();
 
-        return new InMemoryClientRegistrationRepository(google);
-    }
+    ClientRegistration github =
+            ClientRegistration.withRegistrationId("github")
+                    .clientId(githubOauth.getClientId())
+                    .clientSecret(githubOauth.getClientSecret())
+                    .scope("read:user", "user:email")
+                    .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
+                    .redirectUri("{baseUrl}/login/oauth2/code/{registrationId}")
+                    .authorizationUri("https://github.com/login/oauth/authorize")
+                    .tokenUri("https://github.com/login/oauth/access_token")
+                    .userInfoUri("https://api.github.com/user")
+                    .userNameAttributeName("id")
+                    .clientName("GitHub")
+                    .build();
+
+    return new InMemoryClientRegistrationRepository(google, github);
+}
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {

@@ -1,5 +1,6 @@
 package com.nayak.oauth.config;
 
+import com.nayak.oauth.entity.GithubOauth;
 import com.nayak.oauth.entity.GoogleOauth;
 import com.nayak.oauth.entity.MetaDataEntity;
 import org.springframework.beans.factory.annotation.Value;
@@ -44,6 +45,32 @@ public class ReadExternalConfig {
         oauth.setClientId((String) google.get("clientId"));
         oauth.setClientSecret((String) google.get("clientSecret"));
         oauth.setScope((List<String>) google.get("scope"));
+
+        return oauth;
+    }
+
+    public GithubOauth readGithubOauth() throws IOException {
+
+        Path path = Path.of(metadataPath);
+
+        if (!Files.exists(path)) {
+            return null;
+        }
+
+        String content = Files.readString(path);
+
+        Yaml yaml = new Yaml();
+        Map<String, Object> data = yaml.load(content);
+
+        Map<String, Object> github = (Map<String, Object>) data.get("githubOauth");
+
+        if (github == null) {
+            return null;
+        }
+
+        GithubOauth oauth = new GithubOauth();
+        oauth.setClientId((String) github.get("clientId"));
+        oauth.setClientSecret((String) github.get("clientSecret"));
 
         return oauth;
     }

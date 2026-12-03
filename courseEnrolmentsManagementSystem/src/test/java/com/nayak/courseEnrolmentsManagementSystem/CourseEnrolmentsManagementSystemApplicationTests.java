@@ -10,7 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.time.LocalDate;
+//import java.time.LocalDate;
 
 import static org.mockito.Mockito.*;
 
@@ -28,7 +28,7 @@ class CourseEnrolmentsManagementSystemApplicationTests {
 //        MockitoAnnotations.openMocks(this);
 //    }
 
-    @org.junit.Test
+    @Test
     public void testSaveStudent() {
         Student student = new Student();
         student.setName("Raja Kumar");

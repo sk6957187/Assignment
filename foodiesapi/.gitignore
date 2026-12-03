@@ -6,6 +6,7 @@ googleKey.json
 !**/src/main/**/target/
 !**/src/test/**/target/
 **/metadata/**
+logs/**
 
 **/react-build-1.0.0/**
 

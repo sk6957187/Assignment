@@ -12,3 +12,10 @@ goto; body -> form-data
                 }
     file    ->     photo.jpg
 
+
+    Test card: 4111 1111 1111 1111 · CVV: 123 · Expiry: 12/26
+
+    Test UPI: test@razorpay
+
+
+

@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 @Consumes(MediaType.APPLICATION_JSON)
 @Produces(MediaType.APPLICATION_JSON)
 public class DailyReportController {
-    private static final Logger lOGGER = LoggerFactory.getLogger(TableDataRepository.class);
+    private static final Logger lOGGER = LoggerFactory.getLogger(DailyReportController.class);
     private final DailyReportConfiguration configuration;
     private final DailyReportService dailyReportService;
 
