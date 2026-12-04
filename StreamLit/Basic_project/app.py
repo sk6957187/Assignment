@@ -75,9 +75,13 @@ df = pd.DataFrame({
 })
 df
 # st.table(df)
-
+new_location = pd.DataFrame({
+    'lat': [25.214865065923217],
+    'lon': [85.59900540179076]
+})
 map_data = pd.DataFrame(
     np.random.randn(1000, 2) / [2, 2] + [25.60, 85.14],
     columns=['lat', 'lon'])
+map_data = pd.concat([map_data, new_location], ignore_index=True)
 map_data
 st.map(map_data)
