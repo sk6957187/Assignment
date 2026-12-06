@@ -26,6 +26,11 @@ even_page = st.Page(
     icon="🟢"
 )
 
+houseRent = st.Page(
+    "pages/houseRent.py",
+    title = "House Rent",
+    icon= "🏠"
+)
 
 def load_css(file_name):
     with open(file_name) as f:
