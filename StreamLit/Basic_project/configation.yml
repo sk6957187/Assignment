@@ -1,0 +1,7 @@
+data_store: "data"
+
+data_prediction:  "data/House_Rent_Dataset _Prediction.xlsx"
+
+house_rent_file: "data/house_rental_data.xlsx"
+
+owner_file: "data/owner.xlsx"
