@@ -1,4 +1,0 @@
-# Ignore all files inside data folder
-data/*
-__pycache__/
-*.py[cod]
